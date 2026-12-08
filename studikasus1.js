@@ -12,22 +12,15 @@ class PaymentRejectedError extends Error {
 }
 function prosesPembayaran(npm, kelas, dataJSON, saldoDompet) {
     try {
-        // Mengubah JSON menjadi object
         const data = JSON.parse(dataJSON);
-
-        // Validasi nominal transaksi
         if (!data || typeof data.nominal !== "number" || data.nominal <= 0) {
             throw new ValidationError("Nominal transaksi tidak valid!");
         }
-
-        // Validasi saldo dompet
         if (data.nominal > saldoDompet) {
             throw new PaymentRejectedError(
                 "Saldo dompet tidak mencukupi untuk pembayaran!"
             );
         }
-
-        // Jika semua validasi berhasil
         console.log(
             `[Kelas ${kelas} - ${npm}] Pembayaran Rp ${data.nominal} untuk ${data.tujuan} BERHASIL! Sisa saldo: Rp ${saldoDompet - data.nominal}`
         );
@@ -51,8 +44,6 @@ function prosesPembayaran(npm, kelas, dataJSON, saldoDompet) {
         }
     }
 }
-
-// Pengujian 4 skenario
 prosesPembayaran(
     "251713373",
     "A",
