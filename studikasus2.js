@@ -63,16 +63,12 @@ async function main() {
         matkul: "PBO",
         nilai: "A"
     };
-
-    // Skenario 1: Server Timeout
     await eksekusiSinkronisasi(
         npm,
         kelas,
         dataNilai,
         "TIMEOUT"
     );
-
-    // Skenario 2: Database Down
     try {
         await eksekusiSinkronisasi(
             npm,
@@ -85,8 +81,6 @@ async function main() {
             `[Kelas ${kelas} - ${npm}] [GLOBAL HANDLER] Menangkap fatal error: ${err.message}`
         );
     }
-
-    // Skenario 3: Sinkronisasi berhasil
     await eksekusiSinkronisasi(
         npm,
         kelas,
@@ -94,6 +88,4 @@ async function main() {
         "OK"
     );
 }
-
-// Menjalankan program
 main();
